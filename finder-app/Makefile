@@ -1,6 +1,6 @@
 
-CC = $(CROSS_COMPILE)gcc
-CFLAGS = -Wall -Wextra -Werror -std=c11
+CC ?= $(CROSS_COMPILE)gcc
+CFLAGS ?= -Wall -Wextra -Werror -std=c11
 
 TARGET = writer
 OBJS = writer.o
@@ -10,7 +10,7 @@ OBJS = writer.o
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) $(INCLUDES) -o $@ $^ $(LDFLAGS)
 
 writer.o: writer.c
 	$(CC) $(CFLAGS) -c $< -o $@
